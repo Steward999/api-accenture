@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: franchise_db
+    environment:
+      POSTGRES_DB: franchisedb
+      POSTGRES_USER: franchise_user
+      POSTGRES_PASSWORD: franchise_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U franchise_user -d franchisedb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: franchise_api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_R2DBC_URL: r2dbc:postgresql://db:5432/franchisedb
+      SPRING_R2DBC_USERNAME: franchise_user
+      SPRING_R2DBC_PASSWORD: franchise_pass
+      SPRING_FLYWAY_URL: jdbc:postgresql://db:5432/franchisedb
+      SPRING_FLYWAY_USER: franchise_user
+      SPRING_FLYWAY_PASSWORD: franchise_pass
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

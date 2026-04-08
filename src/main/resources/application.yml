@@ -1,0 +1,28 @@
+spring:
+  r2dbc:
+    url: ${SPRING_R2DBC_URL:r2dbc:postgresql://localhost:5432/franchisedb}
+    username: ${SPRING_R2DBC_USERNAME:franchise_user}
+    password: ${SPRING_R2DBC_PASSWORD:franchise_pass}
+    pool:
+      enabled: true
+      initial-size: 2
+      max-size: 10
+      max-idle-time: 30m
+      validation-query: SELECT 1
+
+  flyway:
+    url: ${SPRING_FLYWAY_URL:jdbc:postgresql://localhost:5432/franchisedb}
+    user: ${SPRING_FLYWAY_USER:franchise_user}
+    password: ${SPRING_FLYWAY_PASSWORD:franchise_pass}
+    locations: classpath:db/migration
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.accenture.franchise: DEBUG
+    org.springframework.r2dbc: INFO
+    io.r2dbc.postgresql: WARN
