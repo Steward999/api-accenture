@@ -16,7 +16,7 @@ REST API reactiva para gestionar franquicias, sucursales y productos. Construida
 
 ```bash
 # 1. Clonar el repositorio
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Steward999/api-accenture.git
 cd api-accenture
 
 # 2. Construir y levantar los contenedores
