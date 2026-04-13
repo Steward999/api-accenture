@@ -43,10 +43,10 @@ docker compose down -v
 
 ```bash
 docker run -d \
-  --name franchise_db \
-  -e POSTGRES_DB=franchisedb \
-  -e POSTGRES_USER=franchise_user \
-  -e POSTGRES_PASSWORD=franchise_pass \
+  --name accenture_db \
+  -e POSTGRES_DB=accenturedb \
+  -e POSTGRES_USER=accenture_user \
+  -e POSTGRES_PASSWORD=accenture_pass \
   -p 5432:5432 \
   postgres:16-alpine
 ```
@@ -55,7 +55,7 @@ docker run -d \
 
 ```bash
 ./mvnw clean package -DskipTests
-java -jar target/franchise-api-1.0.0.jar
+java -jar target/accenture-api-1.0.0.jar
 ```
 
 O directamente con Maven:
